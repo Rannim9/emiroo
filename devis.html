@@ -1,0 +1,345 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Evropen</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Roboto:wght@500;700&display=swap" rel="stylesheet">
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/animate/animate.min.css" rel="stylesheet">
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+    <link href="lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" />
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="css/style.css" rel="stylesheet">
+</head>
+
+
+
+<script>
+    document.getElementById("devisForm").addEventListener("submit", function(event){
+        event.preventDefault();
+        var form = this;
+        var formData = new FormData(form);
+
+        fetch("envoyer-devis.php", {
+            method: "POST",
+            body: formData
+        })
+        .then(response => {
+            if (response.ok) {
+                var confirmationModal = new bootstrap.Modal(document.getElementById('confirmationModal'));
+                confirmationModal.show();
+                form.reset();
+            } else {
+                alert("Une erreur est survenue. Veuillez réessayer.");
+            }
+        })
+        .catch(error => {
+            console.error("Erreur JS :", error);
+            alert("Erreur de connexion.");
+        });
+    });
+</script>
+
+
+
+<div class="modal fade" id="confirmationModal" tabindex="-1" aria-labelledby="confirmationModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title text-success" id="confirmationModalLabel">Demande envoyée</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+      </div>
+      <div class="modal-body">
+        Votre demande de devis a bien été reçue. Nous vous contacterons très prochainement.
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Fermer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<body>
+    <!-- Spinner Start -->
+    <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+            <span class="sr-only">Loading...</span>
+        </div>
+    </div>
+    <!-- Spinner End -->
+
+
+ <!-- Topbar Start -->
+<div class="container-fluid bg-light d-none d-lg-block" style="padding-top: 5px; padding-bottom: 5px;">
+    <div class="row align-items-center top-bar">
+        <div class="col-lg-3 col-md-12 text-center text-lg-start">
+            <a href="" class="navbar-brand m-0 p-0 d-flex align-items-center">
+                <img src="img/logo.png" alt="Logo" style="width: 100px; height: auto; margin-right: 10px;">
+                <h1 class="text-primary m-0" style="font-size: 24px;">Evropen</h1>
+            </a>
+        </div>
+        
+    </div>
+</div>
+<!-- Topbar End -->
+
+<!-- Navbar Start -->
+<div class="container-fluid nav-bar bg-light">
+    <nav class="navbar navbar-expand-lg navbar-light bg-white py-0 px-lg-4" style="height: 60px;">
+       
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+            <span class="fa fa-bars"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarCollapse">
+            <div class="navbar-nav me-auto">
+                <a href="index.html" class="nav-item nav-link active">Acceuil</a>
+
+                <div class="nav-item dropdown">
+                    <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Installation</a>
+                    <div class="dropdown-menu fade-up m-0">
+                        
+                        <!-- Chauffage avec sous-menu -->
+                        <li class="dropdown-submenu dropdown-item px-3 py-2">
+                            <a href="#" class="d-flex justify-content-between align-items-center">Chauffage</a>
+                            <ul class="dropdown-menu">
+                                <li><a href="pompe.html" class="dropdown-item">POMPE À CHALEUR </a></li>
+                                <li><a href="chaudier.html" class="dropdown-item">CHAUDIÈRES</a></li>
+                                <li><a href="poele.html" class="dropdown-item">POÊLES</a></li>
+                                <li><a href="autre.html" class="dropdown-item">AUTRES</a></li>
+                            </ul>
+                        </li>
+                        
+                        
+                
+                        <!-- autres éléments normaux -->
+                        <a href="team.html" class="dropdown-item">Ventilation</a>
+                        <a href="testimonial.html" class="dropdown-item">Traitement d'air</a>
+                        <a href="404.html" class="dropdown-item">Plomberie générale</a>
+                        <a href="404.html" class="dropdown-item">Solaire</a>
+                    </div>
+                </div>
+                
+                <a href="contact.html" class="nav-item nav-link">Maintenance  </a>
+
+
+                <div class="nav-item dropdown">
+                    <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Bureau d'étude technique </a>
+                    <div class="dropdown-menu fade-up m-0">
+                        <a href="booking.html" class="dropdown-item">Faire un audit énergétique
+                        </a>
+                    </div>
+                </div>
+
+
+
+            
+                <div class="nav-item dropdown">
+                    <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Aides et subventions</a>
+                    <div class="dropdown-menu fade-up m-0">
+                        <a href="booking.html" class="dropdown-item">MaPrimeRénov</a>
+                        <a href="team.html" class="dropdown-item"> Dispositif CEE </a>
+                        <a href="testimonial.html" class="dropdown-item"> Rénovation d’ampleur </a>
+                        <a href="404.html" class="dropdown-item"> Eco PTZ</a>
+                        <a href="404.html" class="dropdown-item">Mon Accompagnateur Rénov’ 2025 MAR</a>
+                        <a href="404.html" class="dropdown-item">Calculer vos aides</a>
+                    </div>
+                </div>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+                <a href="cgv.html" class="btn btn-primary rounded-pill px-3" style="font-size: 14px;">Condition Générales de Vente</a>
+                <a href="devis.html" class="btn btn-primary rounded-pill px-3" style="font-size: 14px;">Demander un devis</a>
+            </div>
+               
+            </div>
+        </div>
+    </nav>
+</div>
+<!-- Navbar End -->
+ <section class="container devis-section">
+    <h2>Demande de devis</h2>
+    <form id="devisForm">  
+
+   
+        <!-- Question 1 -->
+        <div class="mb-3">
+            <label class="form-label">1. Quel type de logement souhaitez-vous rénover ?</label><br>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="logement" value="Appartement" required>
+                <label class="form-check-label">Appartement</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="logement" value="Maison">
+                <label class="form-check-label">Maison</label>
+            </div>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="mb-3">
+            <label class="form-label">2. Où en êtes-vous dans votre projet ?</label>
+            <select class="form-select" name="etatProjet" required>
+                <option selected disabled>Choisissez...</option>
+                <option>J'envisage des travaux</option>
+                <option>Je cherche un artisan RGE</option>
+                <option>J'ai déjà réalisé des devis</option>
+                <option>J'ai déjà signé un devis</option>
+            </select>
+        </div>
+
+        <!-- Question 3 -->
+        <div class="mb-3">
+            <label class="form-label">3. Quelle est la surface habitable du logement concerné ?</label>
+            <select class="form-select" name="surface" required>
+                <option selected disabled>Choisissez...</option>
+                <option>Moins de 80 m²</option>
+                <option>80 à 130 m²</option>
+                <option>130 à 180 m²</option>
+                <option>180 à 250 m²</option>
+                <option>Plus de 250 m²</option>
+            </select>
+        </div>
+
+        <!-- Question 4 -->
+        <div class="mb-3">
+            <label class="form-label">4. Quel est le mode de chauffage actuel du logement ?</label>
+            <select class="form-select" name="chauffage" required>
+                <option selected disabled>Choisissez...</option>
+                <option>Électrique</option>
+                <option>Gaz</option>
+                <option>Fioul</option>
+                <option>Bois</option>
+                <option>Pompe à chaleur</option>
+                <option>Autre</option>
+            </select>
+        </div>
+
+        <!-- Question 5 -->
+        <div class="mb-3">
+            <label class="form-label">5. Année de construction du logement :</label><br>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="annee" value="Avant 1975" required>
+                <label class="form-check-label">Avant 1975</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="annee" value="1975-2000">
+                <label class="form-check-label">Entre 1975 et 2000</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="annee" value="2001-2009">
+                <label class="form-check-label">Entre 2001 et 2009</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="annee" value="Après 2009">
+                <label class="form-check-label">Après 2009</label>
+            </div>
+        </div>
+
+        <!-- Question 6 -->
+        <div class="mb-3">
+            <label class="form-label">6. Quelle est la classe énergétique du logement concerné ?</label>
+            <select class="form-select" name="dpe" required>
+                <option selected disabled>Choisissez...</option>
+                <option>Etiquette A</option>
+                <option>Etiquette B</option>
+                <option>Etiquette C</option>
+                <option>Etiquette D</option>
+                <option>Etiquette E</option>
+                <option>Etiquette F</option>
+                <option>Etiquette G</option>
+                <option>Je ne sais pas</option>
+            </select>
+        </div>
+
+        <!-- Question 7 -->
+        <div class="mb-3">
+            <label class="form-label">7. Quels travaux envisagez-vous de réaliser ?</label>
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="travaux[]" value="Rénovation globale">
+                <label class="form-check-label">Rénovation globale</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="travaux[]" value="Isolation des combles">
+                <label class="form-check-label">Isolation des combles</label>
+            </div>
+            <!-- Ajoute les autres choix ici -->
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="travaux[]" value="Remplacement des fenêtres">
+                <label class="form-check-label">Remplacement des fenêtres</label>
+            </div>
+        </div>
+
+        <!-- Question 8 -->
+        <div class="mb-3">
+            <label class="form-label">8. Adresse du logement :</label>
+            <input type="text" class="form-control mb-2" placeholder="Adresse" name="adresse1" required>
+            <input type="text" class="form-control mb-2" placeholder="Adresse ligne 2" name="adresse2">
+            <input type="text" class="form-control mb-2" placeholder="Ville" name="ville" required>
+            <input type="text" class="form-control mb-2" placeholder="État/Région/Province" name="region">
+            <input type="text" class="form-control mb-2" placeholder="Code postal" name="codepostal" required>
+            <input type="text" class="form-control" placeholder="Pays" name="pays" required>
+        </div>
+
+        <!-- Question 9 -->
+        <div class="mb-3">
+            <label class="form-label">9. Vos coordonnées :</label>
+            <input type="text" class="form-control mb-2" placeholder="Prénom" name="prenom" required>
+            <input type="text" class="form-control mb-2" placeholder="Nom" name="nom" required>
+            <input type="tel" class="form-control mb-2" placeholder="Téléphone" name="tel" required>
+            <input type="email" class="form-control" placeholder="Email" name="email" required>
+        </div>
+
+        <div class="text-center mt-4">
+            <button type="submit" class="btn btn-envoyer">Envoyer</button>
+        </div>
+    </form>
+</section>
+
+        <!-- Message de confirmation -->
+        <div id="confirmationMessage" class="alert alert-success mt-3 d-none">
+            Votre demande a bien été reçue. Nous vous contacterons rapidement.
+        </div>
+    </form>
+</div>
+ <!-- Back to Top -->
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square rounded-0 back-to-top"><i class="bi bi-arrow-up"></i></a>
+
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/wow/wow.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/counterup/counterup.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="lib/tempusdominus/js/moment.min.js"></script>
+    <script src="lib/tempusdominus/js/moment-timezone.min.js"></script>
+    <script src="lib/tempusdominus/js/tempusdominus-bootstrap-4.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="js/main.js"></script>
+</body>
+
+</html>
